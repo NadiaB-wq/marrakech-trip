@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marrakech · MZ & Lulu · April 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#faf8f5;--text:#2a2520;--muted:#8a847c;--accent:#c4553a;--gold:#b8960f;--warm:#f0ebe4;--border:#e5e0d8;--card:#fff;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+
+/* Hero */
+.hero{text-align:center;padding:48px 20px 40px;border-bottom:1px solid var(--border)}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,6vw,3.2rem);font-weight:400;letter-spacing:-.01em;line-height:1.15;margin-bottom:8px}
+.hero .sub{font-size:14px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:20px}
+.hero .dates{font-family:var(--serif);font-size:18px;font-style:italic;color:var(--accent)}
+
+/* Nav */
+.nav{display:flex;gap:6px;overflow-x:auto;padding:16px 0;border-bottom:1px solid var(--border);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex-shrink:0;padding:8px 16px;border:1px solid var(--border);border-radius:100px;background:var(--card);font-family:var(--sans);font-size:13px;font-weight:500;color:var(--text);cursor:pointer;transition:all .2s}
+.nav button.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.nav button:hover{border-color:var(--text)}
+
+/* Section */
+.section{display:none;padding-top:24px}
+.section.active{display:block}
+.section-title{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2rem);font-weight:400;margin-bottom:4px}
+.section-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+
+/* Day */
+.day{margin-bottom:32px}
+.day-header{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.day-date{font-family:var(--serif);font-size:22px;font-weight:600}
+.day-label{font-size:13px;color:var(--accent);font-weight:500;text-transform:uppercase;letter-spacing:.1em}
+
+/* Event */
+.event{margin-bottom:16px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
+.event-header{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+.event-header:hover{background:rgba(0,0,0,.015)}
+.event-time{font-size:12px;font-weight:600;color:var(--accent);min-width:52px;flex-shrink:0}
+.event-title{font-size:14.5px;font-weight:600;flex:1}
+.event-chevron{font-size:12px;color:var(--muted);transition:transform .2s}
+.event.open .event-chevron{transform:rotate(90deg)}
+.event-body{display:none;padding:0 16px 16px;font-size:13.5px;color:#5a5550;line-height:1.65}
+.event.open .event-body{display:block}
+.event-body p{margin-bottom:10px}
+.event-body .tip{padding:6px 0;padding-left:16px;border-left:2px solid var(--border);font-size:12.5px;color:var(--muted);margin-bottom:6px}
+
+/* Route cards */
+.route{padding:14px;border-radius:8px;margin-bottom:12px;border:1px solid var(--border)}
+.route.highlight{background:rgba(196,85,58,.04);border-color:rgba(196,85,58,.2)}
+.route-name{font-size:14px;font-weight:600;margin-bottom:6px}
+.route-desc{font-size:13px;color:#5a5550;line-height:1.55;margin-bottom:8px}
+.route-meta{font-size:12px;color:var(--muted)}
+.route-meta span{display:block;margin-bottom:3px}
+
+/* Opt-in */
+.optin{margin:16px 0;padding:16px;border-radius:10px;background:var(--warm);border:1px solid var(--border)}
+.optin-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:10px}
+.optin-note{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic}
+
+/* Meals bar */
+.meals{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.meal{font-size:11.5px;padding:5px 10px;border-radius:6px;background:var(--warm);color:#6a645c}
+.meal b{font-weight:600;color:var(--text)}
+
+/* Budget table */
+.budget-table{width:100%;border-collapse:collapse;margin:16px 0}
+.budget-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--border)}
+.budget-table th:last-child{text-align:right}
+.budget-table td{padding:10px;font-size:13.5px;border-bottom:1px solid var(--border)}
+.budget-table td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.budget-table tr.total td{border-top:2px solid var(--text);font-weight:700;font-size:14px}
+.budget-section{margin-bottom:28px}
+.budget-section h3{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:4px}
+.budget-section .note{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+
+/* Restaurant cards */
+.resto{padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--card);margin-bottom:10px}
+.resto-name{font-size:14.5px;font-weight:600;margin-bottom:4px}
+.resto-vibe{font-size:13px;color:#5a5550;line-height:1.5;margin-bottom:6px}
+.resto-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.resto-tag{padding:3px 8px;border-radius:4px;background:var(--warm);font-size:11px;font-weight:500}
+
+/* Info */
+.info-grid{display:grid;gap:12px}
+.info-item{padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.info-item h4{font-size:13px;font-weight:600;margin-bottom:4px}
+.info-item p{font-size:13px;color:#5a5550}
+
+/* Footer */
+.footer{text-align:center;padding:40px 20px 20px;font-family:var(--serif);font-size:15px;font-style:italic;color:var(--muted);border-top:1px solid var(--border);margin-top:40px}
+
+/* Glance table */
+.glance{width:100%;border-collapse:collapse;margin-bottom:24px}
+.glance th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--border)}
+.glance td{padding:8px;font-size:13px;border-bottom:1px solid var(--border)}
+.glance td:first-child{font-weight:600;white-space:nowrap}
+.glance .accent{color:var(--accent);font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="hero">
+    <h1>Marrakech</h1>
+    <div class="sub">MZ & Lulu</div>
+    <div class="dates">April 14–20, 2026</div>
+  </div>
+
+  <div class="nav" id="nav">
+    <button class="active" data-tab="schedule">Schedule</button>
+    <button data-tab="activities">Activities</button>
+    <button data-tab="dining">Dining</button>
+    <button data-tab="costs">Costs</button>
+    <button data-tab="info">Info</button>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="section active" id="schedule">
+    <div class="section-title">The Week</div>
+    <div class="section-sub">Day by day — tap to expand</div>
+
+    <table class="glance">
+      <tr><th>Day</th><th>Theme</th><th>Highlights</th></tr>
+      <tr><td>Tue 14</td><td>Arrival</td><td>Villa check-in, cook dinner</td></tr>
+      <tr><td>Wed 15</td><td class="accent">Ourika Valley</td><td>Atlas Mountains, Lucy's Henna Party</td></tr>
+      <tr><td>Thu 16</td><td class="accent">Explore & Night Out</td><td>Routes → Flowers → Mamounia → Jemaa el-Fna → El Fenn</td></tr>
+      <tr><td>Fri 17</td><td class="accent">Wedding Day 1</td><td>Routes → Al Amal couscous → Hammam → Welcome Drinks</td></tr>
+      <tr><td>Sat 18</td><td class="accent">The Wedding</td><td>Mouton Noire lunch → Beldi Country Club</td></tr>
+      <tr><td>Sun 19</td><td>Pool Party</td><td>Recovery → Farewell Pool Party</td></tr>
+      <tr><td>Mon 20</td><td>Departure</td><td>Check-out by noon</td></tr>
+    </table>
+
+    <!-- TUE 14 -->
+    <div class="day">
+      <div class="day-header">
+        <div class="day-date">Tuesday 14</div>
+        <div class="day-label">Arrival</div>
+      </div>
+      <div class="event"><div class="event-header"><span class="event-time">15:00</span><span class="event-title">Check-in at Villa Padel</span><span class="event-chevron">▸</span></div><div class="event-body"><p>The villa is yours from 3pm. Five bedrooms, a pool, gardens and space to spread out — about 25 minutes by car from the Medina.</p><div class="tip">Balance: €3,600 + caution deposit: €1,000 — cash on arrival (euros or MAD)</div></div></div>
+      <div class="event"><div class="event-header"><span class="event-time">Evening</span><span class="event-title">Dinner at the Villa</span><span class="event-chevron">▸</span></div><div class="event-body"><p>The cook will prepare dinner tonight. Settle in, take a swim, get your bearings.</p></div></div>
+      <div class="meals"><span class="meal"><b>Dinner</b> Villa (cook)</span></div>
+    </div>
+
+    <!-- WED 15 -->
+    <div class="day">
+      <div class="day-header">
+        <div class="day-date">Wednesday 15</div>
+        <div class="day-label">Ourika Valley</div>
+      </div>
+      <div class="event"><div class="event-header"><span class="event-time">10:00</span><span class="event-title">Ourika Valley & Atlas Mountains</span><span class="event-chevron">▸</span></div><div class="event-body"><p>A half-day escape into the Atlas Mountains. The drive south takes about 90 minutes — red earth gives way to terraced valleys, Berber villages, and the Ourika River. Visit Setti Fatma, hike to the waterfalls, riverside lunch.</p><div class="tip">~€40pp excl. lunch · Trainers recommended · Cash for tips</div></div></div>
+      <div class="event"><div class="event-header"><span class="event-time">19:30</span><span class="event-title">Lucy's Henna Party & Drinks at the Villa</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Henna artists at the villa for anyone who wants traditional designs. Cook prepares dinner with additional catering, drinks by the pool as the sun goes down. A communal Moroccan spread.</p></div></div>
+      <div class="meals"><span class="meal"><b>Lunch</b> Riverside, Ourika</span><span class="meal"><b>Dinner</b> Villa — Henna Party</span></div>
+    </div>
+
+    <!-- THU 16 -->
+    <div class="day">
+      <div class="day-header">
+        <div class="day-date">Thursday 16</div>
+        <div class="day-label">Explore & Night Out</div>
+      </div>
+
+      <div class="event"><div class="event-header"><span class="event-time">10:00</span><span class="event-title">Morning — Pick Your Route</span><span class="event-chevron">▸</span></div><div class="event-body">
+        <p>Split into two groups. Both converge at 1pm for lunch at Flowers.</p>
+        <div class="route highlight">
+          <div class="route-name">🕌 Route A: History & Landmarks</div>
+          <div class="route-desc">Bahia Palace → Ben Youssef Madrasa. Two of Marrakech's most extraordinary buildings — painted cedarwood, zellige tilework, carved stucco, serene marble courtyards.</div>
+          <div class="route-meta"><span>📍 Medina — walk between sites, walk to Flowers</span><span>💰 ~70 MAD per site (~€7 each)</span></div>
+        </div>
+        <div class="route">
+          <div class="route-name">🎨 Route B: Art & Design</div>
+          <div class="route-desc">Majorelle Garden + YSL Museum → 30 min shopping at Mina Benabinne boutique nearby. Electric-blue gardens, the YSL tribute, then a quick browse.</div>
+          <div class="route-meta"><span>📍 Guéliz — driver takes to Flowers for 1pm</span><span>💰 Majorelle 150 MAD (~€14) · YSL 100 MAD (~€10)</span></div>
+        </div>
+        <div class="optin">
+          <div class="optin-title">🗳️ Which route? Add your name</div>
+          <div class="optin-note">Comment below or message the group chat</div>
+        </div>
+      </div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">13:00</span><span class="event-title">Group Lunch — Flowers</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Open-fire kitchen in the Medina. Botanical-inspired sharing plates, Moroccan produce with a global twist. Chef Richard McCormick (behind Finland's YesYesYes). Built from reclaimed materials. El Fenn's top Medina lunch pick 2026.</p><div class="tip">Book ahead for 9 · flowersmarrakech.com</div></div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">14:30</span><span class="event-title">Walk Jemaa el-Fna & Souks</span><span class="event-chevron">▸</span></div><div class="event-body"><p>After lunch, walk together through the souks and Jemaa el-Fna. Browse, grab a juice, soak it in. Driver picks up ~15:00.</p></div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">15:00</span><span class="event-title">Back to Villa — Rest & Get Ready</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Rest, swim, get ready for the big night out.</p></div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">18:00</span><span class="event-title">Cocktails at La Mamounia</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Marrakech's most storied hotel. Churchill Bar or the garden terrace. Acres of roses, olive groves, orange trees behind the ancient city walls.</p><div class="tip">Dress smart — no shorts or flip flops</div></div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">19:30</span><span class="event-title">Jemaa el-Fna by Night</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Walk from La Mamounia as the square transforms. Hundreds of stalls, grilled meats, musicians, acrobats, henna artists. Soak it in on the way to dinner.</p><div class="tip">10-min walk from Mamounia · El Fenn is 5 min from the square</div></div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">20:30</span><span class="event-title">Dinner at El Fenn</span><span class="event-chevron">▸</span></div><div class="event-body"><p>One of Marrakech's most celebrated rooftops. 1,300 sqm terrace, Koutoubia views, the Medina lit up below. Mediterranean-Moroccan menu, exceptional cocktail bar.</p><div class="tip">Book for 9 — reservations@el-fenn.com · Enter via El Fenn Boutique, Rue Lalla Fatima Zahra · Dress: Medina-chic</div></div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">Late</span><span class="event-title">Optional: L'Epicurien</span><span class="event-chevron">▸</span></div><div class="event-body"><p>If the night's still young — live bands, dancing, outdoor terrace in Hivernage. Different band every night. Gets going from ~11pm.</p></div></div>
+
+      <div class="meals"><span class="meal"><b>Lunch</b> Flowers</span><span class="meal"><b>Dinner</b> El Fenn</span></div>
+    </div>
+
+    <!-- FRI 17 -->
+    <div class="day">
+      <div class="day-header">
+        <div class="day-date">Friday 17</div>
+        <div class="day-label">Wedding Day 1</div>
+      </div>
+
+      <div class="event"><div class="event-header"><span class="event-time">10:00</span><span class="event-title">Morning — Pick Your Route</span><span class="event-chevron">▸</span></div><div class="event-body">
+        <p>Split into two groups. Both converge at 1pm for Friday couscous at Al Amal.</p>
+        <div class="route highlight">
+          <div class="route-name">🛍️ Route A: Guéliz Shopping</div>
+          <div class="route-desc">Boutiques and concept stores in Marrakech's modern quarter. Fixed prices, credit cards. 33 Rue Majorelle, Chabi Chic, Lalla, Max & Jan.</div>
+          <div class="route-meta"><span>📍 Guéliz — walkable, then walk to Al Amal (~10 min)</span></div>
+        </div>
+        <div class="route">
+          <div class="route-name">🐪 Route B: Palmeraie — Camel Ride or Horse Riding</div>
+          <div class="route-desc">Morning ride through Marrakech's palm-studded oasis. Traditional scarves, Berber tea in a nomadic tent. Option to ride camels or horses.</div>
+          <div class="route-meta"><span>📍 Palmeraie (~25 min) → driver to Al Amal for 1pm</span><span>💰 ~€20–30pp</span></div>
+        </div>
+        <div class="optin">
+          <div class="optin-title">🗳️ Which route? Add your name</div>
+          <div class="optin-note">Comment below or message the group chat</div>
+        </div>
+      </div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">13:00</span><span class="event-title">Group Lunch — Al Amal (Friday Couscous)</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Friday couscous at Al Amal in Guéliz. A non-profit training kitchen for disadvantaged women. The couscous is exceptional, the setting is a shaded garden courtyard, and 100% goes back into the programme. El Fenn favourite.</p><div class="tip">Rue Allal Ben Ahmed et Rue Ibn Sina, Guéliz · Book ahead · +212 524 44 68 96 · ~70 MAD pp (~€7)</div></div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">15:00</span><span class="event-title">Optional: Hammam & Spa / Villa Rest</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Pre-wedding pampering at Les Bains de Marrakech — iconic hammam, renovated riad setting. Steam, black soap scrub, massage. ~1.5–2 hrs. Or head back to the villa and rest.</p><div class="tip">2 Derb Sedra, Bab Agnaou · Book: lesbainsdemarrakech.com · ~€45–80pp</div>
+        <div class="optin">
+          <div class="optin-title">🗳️ Hammam or Villa? Add your name</div>
+          <div class="optin-note">Need numbers to book — let us know</div>
+        </div>
+      </div></div>
+
+      <div class="event"><div class="event-header"><span class="event-time">Evening</span><span class="event-title">Wedding Welcome Drinks — Jardins du Lotus</span><span class="event-chevron">▸</span></div><div class="event-body"><p>The celebrations begin. Welcome drinks in a stunning garden venue with traditional Moroccan architecture, near Dar El Bacha.</p><div class="tip">Dress: Smart Casual · 9 Derb Sidi Ali Ben Hamdouch · Transport: driver or inDrive</div></div></div>
+
+      <div class="meals"><span class="meal"><b>Lunch</b> Al Amal, Guéliz</span><span class="meal"><b>Dinner</b> Jardins du Lotus</span></div>
+    </div>
+
+    <!-- SAT 18 -->
+    <div class="day">
+      <div class="day-header">
+        <div class="day-date">Saturday 18</div>
+        <div class="day-label">The Wedding</div>
+      </div>
+      <div class="event"><div class="event-header"><span class="event-time">Morning</span><span class="event-title">Free Morning — Rest & Get Ready</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Slow morning. Pool, villa breakfast, take your time. The main event isn't until mid-afternoon.</p></div></div>
+      <div class="event"><div class="event-header"><span class="event-time">13:00</span><span class="event-title">Lunch — Mouton Noire Delivery</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Mouton Noire delivers to the villa. Relaxed group lunch by the pool — keep it light ahead of the big evening.</p></div></div>
+      <div class="event"><div class="event-header"><span class="event-time">Mid-afternoon</span><span class="event-title">Wedding — Beldi Country Club</span><span class="event-chevron">▸</span></div><div class="event-body"><p>The main celebration. Ceremony, dinner, and dancing at Beldi Country Club — a countryside venue surrounded by gardens and olive groves, ~20 min from the Medina.</p><div class="tip">Dress: Formal / Cocktail · Caftans welcomed · Caftan rental: L'Art de la Mariée, 73 rue Narjis</div><div class="tip">Shuttle from central Marrakech (details TBD) · Venue: KM6 route du Barrage</div></div></div>
+      <div class="meals"><span class="meal"><b>Lunch</b> Villa (Mouton Noire)</span><span class="meal"><b>Dinner</b> Beldi Country Club</span></div>
+    </div>
+
+    <!-- SUN 19 -->
+    <div class="day">
+      <div class="day-header">
+        <div class="day-date">Sunday 19</div>
+        <div class="day-label">Pool Party & Last Night</div>
+      </div>
+      <div class="event"><div class="event-header"><span class="event-time">Morning</span><span class="event-title">Recovery</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Sleep. Coffee. Pool. Repeat as needed.</p></div></div>
+      <div class="event"><div class="event-header"><span class="event-time">Afternoon</span><span class="event-title">Farewell Pool Party</span><span class="event-chevron">▸</span></div><div class="event-body"><p>The last wedding celebration — casual pool party at a private villa. Swimwear welcome, vibes easy, sunscreen essential.</p></div></div>
+      <div class="event"><div class="event-header"><span class="event-time">Evening</span><span class="event-title">Last Night — Free Choice</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Final evening in Marrakech. Head out for one last dinner or keep it low-key at the villa.</p></div></div>
+      <div class="meals"><span class="meal"><b>Lunch</b> Pool Party</span><span class="meal"><b>Dinner</b> Free choice</span></div>
+    </div>
+
+    <!-- MON 20 -->
+    <div class="day">
+      <div class="day-header">
+        <div class="day-date">Monday 20</div>
+        <div class="day-label">Departure</div>
+      </div>
+      <div class="event"><div class="event-header"><span class="event-time">By 12:00</span><span class="event-title">Check-out</span><span class="event-chevron">▸</span></div><div class="event-body"><p>Pack up and hand back the villa by noon. Caution deposit returned if everything's in order. ZELIFE can arrange airport transfers.</p></div></div>
+    </div>
+  </div>
+
+  <!-- DINING -->
+  <div class="section" id="dining">
+    <div class="section-title">Where to Eat & Drink</div>
+    <div class="section-sub">Our picks — curated from the El Fenn blog</div>
+    <div class="resto"><div class="resto-name">El Fenn</div><div class="resto-vibe">Celebrated rooftop, Mediterranean-Moroccan, Koutoubia views, exceptional cocktail bar. Our Thursday dinner.</div><div class="resto-meta"><span class="resto-tag">Dinner / Drinks</span><span>Medina · Bab el Ksour</span></div></div>
+    <div class="resto"><div class="resto-name">La Mamounia</div><div class="resto-vibe">Grand palace hotel, legendary gardens, Churchill Bar. Old-school Marrakech glamour.</div><div class="resto-meta"><span class="resto-tag">Cocktails</span><span>Hivernage</span></div></div>
+    <div class="resto"><div class="resto-name">Flowers</div><div class="resto-vibe">Open-fire kitchen, botanical sharing plates, Chef Richard McCormick. Reclaimed interiors. Our Thursday lunch.</div><div class="resto-meta"><span class="resto-tag">Group Lunch</span><span>Medina</span></div></div>
+    <div class="resto"><div class="resto-name">Association Al Amal</div><div class="resto-vibe">Non-profit training kitchen. Garden courtyard, incredible value. Friday couscous is legendary.</div><div class="resto-meta"><span class="resto-tag">Friday Couscous</span><span>Guéliz</span></div></div>
+    <div class="resto"><div class="resto-name">SABO at Selman</div><div class="resto-vibe">Michelin-starred Piège, Jacques Garcia interiors, Arabian horse stables. Madonna's NYE pick.</div><div class="resto-meta"><span class="resto-tag">Splurge Dinner</span><span>Route d'Amizmiz</span></div></div>
+    <div class="resto"><div class="resto-name">La Grande Table Marocaine</div><div class="resto-vibe">Best Restaurant Morocco 2025. Hélène Darroze at Royal Mansour. Elevated Moroccan classics.</div><div class="resto-meta"><span class="resto-tag">Splurge Dinner</span><span>Royal Mansour</span></div></div>
+    <div class="resto"><div class="resto-name">Comptoir Darna</div><div class="resto-vibe">Iconic night out. Dinner, candle dancing show, DJs upstairs. Lively and theatrical.</div><div class="resto-meta"><span class="resto-tag">Night Out</span><span>Hivernage</span></div></div>
+    <div class="resto"><div class="resto-name">L'Epicurien</div><div class="resto-vibe">Live bands nightly, outdoor terrace, dancing. Late-night Hivernage favourite.</div><div class="resto-meta"><span class="resto-tag">Late Night</span><span>Hivernage</span></div></div>
+    <div class="resto"><div class="resto-name">Sahbi Sahbi</div><div class="resto-vibe">All-female team, Moroccan fusion, stunning interiors by the YSL Museum / Grand Café de la Poste team.</div><div class="resto-meta"><span class="resto-tag">Dinner</span><span>Medina</span></div></div>
+    <div class="resto"><div class="resto-name">Plus 61</div><div class="resto-vibe">Morocco meets Sydney. Killer cocktails, beautifully serene dining room, stylish locals.</div><div class="resto-meta"><span class="resto-tag">Dinner</span><span>Guéliz</span></div></div>
+    <div class="resto"><div class="resto-name">Kabana</div><div class="resto-vibe">Trendy rooftop near Jemaa el-Fna. Koutoubia views, great DJs, international vibes.</div><div class="resto-meta"><span class="resto-tag">Drinks / Casual</span><span>Medina</span></div></div>
+  </div>
+
+  <!-- COSTS -->
+  <div class="section" id="costs">
+    <div class="section-title">Costs</div>
+    <div class="section-sub">Shared expenses + opt-in activities</div>
+
+    <div class="budget-section">
+      <h3>House Expenses</h3>
+      <div class="note">Split between all 9 adults</div>
+      <table class="budget-table">
+        <tr><th>Item</th><th>Per person</th></tr>
+        <tr><td>Villa Padel (6 nights)</td><td>~€500</td></tr>
+        <tr><td>Cook (6 days)</td><td>~€20</td></tr>
+        <tr><td>Groceries (week)</td><td>TBD</td></tr>
+        <tr><td>Wednesday catering (henna party)</td><td>TBD</td></tr>
+        <tr class="total"><td>House Total</td><td>~€520+</td></tr>
+      </table>
+    </div>
+
+    <div class="budget-section">
+      <h3>Transport</h3>
+      <div class="note">Split between 7 adults (excl. organiser)</div>
+      <table class="budget-table">
+        <tr><th>Item</th><th>Per person</th></tr>
+        <tr><td>7-seater + driver (6 days)</td><td>~€163</td></tr>
+      </table>
+    </div>
+
+    <div class="budget-section">
+      <h3>Activities & Dining (opt-in)</h3>
+      <div class="note">Pay as you go — per person estimates</div>
+      <table class="budget-table">
+        <tr><th>Item</th><th>Est. cost</th></tr>
+        <tr><td>Ourika Valley (Wed)</td><td>~€40</td></tr>
+        <tr><td>Bahia Palace (Thu A)</td><td>~€7</td></tr>
+        <tr><td>Ben Youssef Madrasa (Thu A)</td><td>~€7</td></tr>
+        <tr><td>Majorelle Garden (Thu B)</td><td>~€14</td></tr>
+        <tr><td>YSL Museum (Thu B)</td><td>~€10</td></tr>
+        <tr><td>Lunch at Flowers (Thu)</td><td>~€20–30</td></tr>
+        <tr><td>Dinner at El Fenn (Thu)</td><td>~€40–60</td></tr>
+        <tr><td>Palmeraie ride (Fri B)</td><td>~€20–30</td></tr>
+        <tr><td>Lunch at Al Amal (Fri)</td><td>~€7</td></tr>
+        <tr><td>Hammam (Fri)</td><td>~€45–80</td></tr>
+      </table>
+    </div>
+
+    <div class="budget-section">
+      <h3>Payment Notes</h3>
+      <div class="note">Villa balance (€3,600) + caution (€1,000) due at check-in in cash. Euros or MAD accepted (~10.5 rate). inDrive app for taxis.</div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES -->
+  <div class="section" id="activities">
+    <div class="section-title">Activities</div>
+    <div class="section-sub">Things to do during free time</div>
+    <div class="resto"><div class="resto-name">Souk & Medina</div><div class="resto-vibe">The ancient walled heart of Marrakech. Alley after alley of leather, spices, ceramics, textiles. Haggling expected. Start at Jemaa el-Fna and work your way in.</div><div class="resto-meta"><span class="resto-tag">Shopping</span><span>Medina</span></div></div>
+    <div class="resto"><div class="resto-name">Majorelle Garden & YSL Museum</div><div class="resto-vibe">Electric-blue botanical masterpiece by Jacques Majorelle. Cacti, bougainvillea, bamboo groves. Adjacent YSL Museum is a tribute to the designer's relationship with Morocco.</div><div class="resto-meta"><span class="resto-tag">Culture</span><span>Guéliz</span></div></div>
+    <div class="resto"><div class="resto-name">Bahia Palace & Ben Youssef Madrasa</div><div class="resto-vibe">Two of the city's most extraordinary buildings. Painted cedarwood, zellige tilework, carved stucco, serene courtyards. Unmissable.</div><div class="resto-meta"><span class="resto-tag">History</span><span>Medina</span></div></div>
+    <div class="resto"><div class="resto-name">Hammam & Spa</div><div class="resto-vibe">The hammam is central to Moroccan life. Steam, black soap scrub with a kessa glove, massage. Les Bains de Marrakech is our pick.</div><div class="resto-meta"><span class="resto-tag">Wellness</span><span>Various</span></div></div>
+    <div class="resto"><div class="resto-name">Jemaa el-Fna by Night</div><div class="resto-vibe">The square transforms at sunset into the world's largest open-air food court. Grilled meats, harira, snails, fresh juices, musicians, acrobats, henna artists. UNESCO-listed.</div><div class="resto-meta"><span class="resto-tag">Experience</span><span>Medina</span></div></div>
+    <div class="resto"><div class="resto-name">Palmeraie — Camel or Horse Ride</div><div class="resto-vibe">Marrakech's palm-studded oasis, 20 minutes north. Camel trek or horseback ride through the groves. Berber tea, traditional scarves, desert vibes.</div><div class="resto-meta"><span class="resto-tag">Adventure</span><span>Palmeraie</span></div></div>
+    <div class="resto"><div class="resto-name">Hot Air Balloon at Sunrise</div><div class="resto-vibe">Float above the countryside as the sun rises over the Atlas Mountains. Pickup ~5am. Total silence, golden light, Berber breakfast on landing.</div><div class="resto-meta"><span class="resto-tag">Adventure</span><span>Outskirts</span></div></div>
+    <div class="resto"><div class="resto-name">Guéliz Shopping</div><div class="resto-vibe">Marrakech's modern quarter. 33 Rue Majorelle for homewares, Chabi Chic for tableware, Lalla for bags, Max & Jan for fashion. Fixed prices, no haggling.</div><div class="resto-meta"><span class="resto-tag">Shopping</span><span>Guéliz</span></div></div>
+    <div class="resto"><div class="resto-name">Bacha Coffee + Dar el Bacha</div><div class="resto-vibe">Wes Anderson-esque coffee house inside a restored palace. Museum of Confluences. Arrive at 10am — there's often a queue.</div><div class="resto-meta"><span class="resto-tag">Culture / Chill</span><span>Medina · Dar el Bacha</span></div></div>
+  </div>
+
+  <!-- INFO -->
+  <div class="section" id="info">
+    <div class="section-title">Essentials</div>
+    <div class="section-sub">Everything you need to know</div>
+    <div class="info-grid">
+      <div class="info-item"><h4>🏠 Villa Padel</h4><p>5 bedrooms, pool, gardens. 25 min from Medina. Check-in 3pm, check-out 12pm. Balance + caution in cash on arrival.</p></div>
+      <div class="info-item"><h4>🚗 Transport</h4><p>7-seater + driver daily. Organiser has a separate car. For taxis: inDrive app (like Uber).</p></div>
+      <div class="info-item"><h4>👩‍🍳 Cook</h4><p>€30/day for 2 meals (one always breakfast). Groceries shared between the group.</p></div>
+      <div class="info-item"><h4>💵 Currency</h4><p>Moroccan Dirham (MAD). €1 ≈ 10.5 MAD. Cash preferred for most things. ATMs widely available.</p></div>
+      <div class="info-item"><h4>☀️ Weather</h4><p>April: 22–28°C, dry, sunny. Evenings cool slightly. Sunscreen essential.</p></div>
+      <div class="info-item"><h4>👗 Dress</h4><p>Smart casual for evenings. Comfortable for daytime. Cover shoulders/knees for mosques and palaces. See wedding website for event dress codes.</p></div>
+      <div class="info-item"><h4>💰 Tipping</h4><p>10–20 MAD for small services. 10% at restaurants.</p></div>
+      <div class="info-item"><h4>💒 Wedding Website</h4><p><a href="https://mz-lulu.com" style="color:var(--accent)">mz-lulu.com</a> — RSVP, dress codes, venue details, nanny service.</p></div>
+    </div>
+  </div>
+
+  <div class="footer">MZ & Lulu · Marrakech · April 2026</div>
+</div>
+
+<script>
+// Tab navigation
+document.querySelectorAll('.nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Expandable events
+document.querySelectorAll('.event-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
